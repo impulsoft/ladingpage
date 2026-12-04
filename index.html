@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impulsoft Landing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* VOICE occasion: una agencia joven, directa y con energía, que le habla de tú al emprendedor
+   IDEA el despegue: una tienda de barrio que sale en cohete hacia el celular del cliente
+   PICTURE un cohete 3D (three.js) que gira, enciende motores y despega guiado por el scroll, con vapor, fuego y luz dinámica
+   COLOUR del sistema Impulsoft: blanco, negro #0B0B0C, rojo-impulso #E10600; grises para apoyo
+   TYPE Space Grotesk 700 (títulos) + Inter (texto), del sistema
+   LAYOUT el cohete vive en un lienzo fijo: a la derecha en la portada, luego en un carril lateral, y aterriza en tu negocio en el contacto */
+:root{color-scheme:light;
+--rojo:#E10600;--rojo-texto:#C40000;--rojo-claro:#FF3B30;--rojo-suave:#FFF1F0;--rojo-oscuro:#8A0000;
+--negro:#0B0B0C;--g900:#18181B;--g600:#52525B;--g400:#A1A1AA;--g200:#E4E4E7;--g100:#F6F6F5;--blanco:#FFFFFF;
+--display:"Space Grotesk",Inter,system-ui,sans-serif;--sans:Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--blanco);color:var(--negro);font:16px/25px var(--sans);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:96px max(5vw,16px)}
+.alt{background:var(--g100)}
+.dark{background:var(--negro);color:var(--blanco)}
+.eyebrow{font-size:14px;line-height:20px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--rojo-texto);margin-bottom:12px}
+.dark .eyebrow{color:var(--rojo-claro)}
+h2{font-size:clamp(32px,4.4vw,44px);line-height:1.09;letter-spacing:-1.2px;font-weight:700}
+.lead{font-size:19px;line-height:30px;color:var(--g600);margin-top:24px;max-width:60ch}
+.dark .lead{color:var(--g400)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:16px 26px;border-radius:12px;font:600 16px/20px var(--sans);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background .15s,border-color .15s}
+.btn-p{background:var(--rojo);color:var(--blanco)}
+.btn-p:hover{background:var(--rojo-texto)}
+.btn-s{background:transparent;color:var(--negro);border-color:var(--g200)}
+.btn-s:hover{border-color:var(--negro)}
+.dark .btn-s{color:var(--blanco);border-color:#3F3F46}
+.dark .btn-s:hover{border-color:var(--blanco)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--rojo-claro);outline-offset:2px}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:5;background:transparent;border-bottom:1px solid transparent;padding:12px max(5vw,16px);transition:background .3s,border-color .3s}
+.nav ul a{color:rgba(255,255,255,.82)}
+.nav ul a:hover{color:var(--blanco)}
+.nav.solid{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom-color:var(--g200)}
+.nav.solid ul a{color:var(--g600)}
+.nav.solid ul a:hover{color:var(--rojo-texto)}
+.nav .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.nav img{height:52px;width:auto}
+.nav ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+.nav ul a{text-decoration:none;font-weight:500}
+.nav .btn{min-height:44px;padding:12px 20px}
+
+/* portada 3D con narrativa por scroll */
+.scrolly{position:relative;height:500vh}
+.stick{position:sticky;top:0;z-index:4;height:100vh;height:100svh;overflow:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:3}
+.fb{display:none}
+.nogl #gl{display:none}
+.nogl .fb{display:block;position:absolute;right:6vw;top:50%;transform:translateY(-50%);width:min(44vw,520px);border-radius:20px}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(11,11,12,.88) 0%,rgba(11,11,12,.55) 32%,rgba(11,11,12,0) 55%)}
+.beat{position:absolute;left:max(5vw,16px);top:50%;max-width:min(540px,46vw);transform:translateY(-44%);opacity:0;visibility:hidden;transition:opacity .6s ease,transform .6s ease,visibility 0s .6s;color:var(--blanco)}
+.beat.on{opacity:1;visibility:visible;transform:translateY(-50%);transition:opacity .6s ease,transform .6s ease,visibility 0s}
+.beat h1{font-size:clamp(40px,5.6vw,64px);line-height:1.03;letter-spacing:-1.5px;font-weight:700}
+.beat h1 span,.beat h2 span{color:var(--rojo-claro)}
+.beat .lead{margin-top:20px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);margin:0;font-size:13px;color:var(--g400);display:flex;flex-direction:column;align-items:center;gap:6px;transition:opacity .4s}
+.hint::after{content:"";width:2px;height:28px;border-radius:2px;background:linear-gradient(var(--rojo-claro),transparent);animation:drip 1.6s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
+.rail{position:absolute;left:0;right:0;bottom:0;height:3px;background:#27272A}
+.rail i{display:block;height:100%;width:0;background:var(--rojo)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hint::after{animation:none}.beat,.beat.on{transition:none}}
+@media(max-width:760px){
+.shade{background:linear-gradient(180deg,rgba(11,11,12,0) 38%,rgba(11,11,12,.9) 66%)}
+.beat{left:16px;right:16px;top:auto;bottom:56px;max-width:none;transform:translateY(16px)}
+.beat.on{transform:none}
+.beat h1{font-size:40px}
+.beat .lead{font-size:16px;line-height:25px;margin-top:12px}
+.beat .actions{margin-top:20px}
+.hint{display:none}
+.nogl .fb{right:50%;transform:translateX(50%);top:96px;width:min(80vw,360px)}
+}
+
+/* problema */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.checks{display:grid;gap:16px;margin:0;padding:0;list-style:none}
+.checks li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;padding:24px;border:1px solid var(--g200);border-radius:20px}
+.checks b{display:block;font-family:var(--display);font-size:19px;line-height:26px;margin-bottom:4px}
+.checks span{color:var(--g600)}
+.ic{width:40px;height:40px;fill:none;stroke:var(--rojo);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* pilares */
+.head{max-width:720px;margin-bottom:48px}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.pillar{background:var(--blanco);border:1px solid var(--g200);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:16px}
+.pillar .n{font-family:var(--display);font-size:44px;line-height:44px;font-weight:700;color:var(--rojo)}
+.pillar h3{font-size:24px;line-height:30px;font-weight:600;letter-spacing:-.4px}
+.pillar p{color:var(--g600)}
+.pillar ul{margin:8px 0 0;padding:16px 0 0;list-style:none;border-top:1px solid var(--g200);display:grid;gap:8px}
+.pillar li{display:flex;gap:10px;align-items:baseline}
+.pillar li::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--rojo);transform:translateY(-1px)}
+.pillar.k{background:var(--negro);border-color:var(--negro);color:var(--blanco)}
+.pillar.k .n{color:var(--rojo-claro)}
+.pillar.k p{color:var(--g400)}
+.pillar.k ul{border-color:#3F3F46}
+.pillar.k li::before{background:var(--rojo-claro)}
+.tag{align-self:flex-start;font-size:13px;line-height:18px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--rojo);color:var(--blanco)}
+
+/* servicios */
+.svcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.svc{border:1px solid var(--g200);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px;background:var(--blanco)}
+.svc .ic{width:44px;height:44px}
+.svc h3{font-size:24px;line-height:30px;font-weight:600;letter-spacing:-.4px}
+.svc p{color:var(--g600)}
+.svc small{display:block;margin-top:auto;padding-top:12px;border-top:1px solid var(--g200);font-size:14px;line-height:20px;color:var(--negro)}
+.svc small b{color:var(--rojo-texto);font-weight:600}
+.svc.k{background:var(--negro);border-color:var(--negro);color:var(--blanco)}
+.svc.k .ic{stroke:var(--rojo-claro)}
+.svc.k p{color:var(--g400)}
+.svc.k small{color:var(--blanco);border-color:#3F3F46}
+.svc.k small b{color:var(--rojo-claro)}
+.who{margin-top:32px;font-size:17px;color:var(--g600)}
+.who b{color:var(--negro)}
+@media(max-width:760px){.svcs{grid-template-columns:minmax(0,1fr)}.svc{padding:24px}}
+
+/* sistemas propios */
+.sys-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+.sys{background:var(--negro);color:var(--blanco);border-radius:20px;padding:32px;display:grid;gap:20px;align-content:start}
+.sys .shot{aspect-ratio:16/9;border-radius:12px;background:var(--g900);border:1px solid #3F3F46;padding:12px;display:grid;grid-template-rows:12px 1fr;gap:10px}
+.sys .shot i{display:flex;gap:6px}
+.sys .shot i::before,.sys .shot i::after{content:"";width:10px;height:10px;border-radius:999px;background:#3F3F46}
+.sys .shot div{border-radius:8px;background:repeating-linear-gradient(0deg,#27272A 0 1px,transparent 1px 28px),linear-gradient(90deg,var(--rojo) 0 28%,transparent 28%) top/100% 10px no-repeat;display:grid;place-items:center;font:600 14px var(--sans);color:var(--g400)}
+.sys h3{font-size:30px;line-height:34px;font-weight:700;letter-spacing:-.8px}
+.sys p{color:var(--g400)}
+.sys .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.sys .tags li{font-size:13px;line-height:18px;padding:5px 12px;border-radius:999px;border:1px solid #3F3F46;color:var(--g200)}
+.sys .shot .tagline{font:700 clamp(18px,2.2vw,26px)/1.15 var(--display);color:var(--blanco);letter-spacing:-.5px;text-align:center;padding:0 24px;text-wrap:balance}
+.sys .feats{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.sys .feats li{display:flex;gap:10px;align-items:baseline;color:var(--g400)}
+.sys .feats li::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--rojo-claro);transform:translateY(-1px)}
+.sys .feats b{color:var(--blanco);font-weight:600}
+.sys-next{border:2px dashed var(--g200);border-radius:20px;padding:32px;display:grid;gap:12px;align-content:center;justify-items:start;background:var(--blanco)}
+.sys-next h3{font-size:24px;line-height:30px;font-weight:600}
+.sys-next p{color:var(--g600)}
+@media(max-width:900px){.sys-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.sys{padding:24px}.sys h3{font-size:26px;line-height:30px}}
+
+/* franja */
+.strip{background:var(--rojo);color:var(--blanco);padding:64px max(5vw,16px)}
+.strip .wrap{display:flex;gap:32px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.strip h2{max-width:22ch}
+.strip p{font-size:19px;line-height:30px;max-width:44ch;margin-top:12px}
+.btn-w{background:var(--blanco);color:var(--negro)}
+.btn-w:hover{background:var(--g100)}
+
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;padding-top:28px;border-top:3px solid var(--g200)}
+.steps li:first-child{border-top-color:var(--rojo)}
+.steps li::before{counter-increment:s;content:"Paso " counter(s);display:block;font-size:13px;font-weight:600;color:var(--rojo-texto);margin-bottom:8px}
+.steps h3{font-size:22px;line-height:28px;font-weight:600;margin-bottom:8px}
+.steps p{color:var(--g600)}
+
+/* equipo */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.person{display:flex;gap:16px;align-items:center;background:var(--blanco);border:1px solid var(--g200);border-radius:20px;padding:24px}
+.av{flex:none;width:64px;height:64px;border-radius:999px;background:var(--negro);color:var(--blanco);display:grid;place-items:center;font:700 24px var(--display)}
+.person:nth-child(2) .av{background:var(--rojo)}
+.person b{display:block;font-family:var(--display);font-size:22px;line-height:28px}
+.person span{font-size:14px;color:var(--g600)}
+
+/* contacto */
+.form{background:var(--g900);border-radius:20px;padding:32px;display:grid;gap:16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px;color:var(--blanco)}
+input,select,textarea{width:100%;font:16px/24px var(--sans);color:var(--blanco);background:var(--negro);border:1px solid #3F3F46;border-radius:10px;padding:12px 14px;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#71717A}
+.form .btn{width:100%;border:0}
+.ok{display:none;background:var(--rojo-suave);color:var(--rojo-oscuro);border-radius:12px;padding:16px;font-weight:500}
+.ok.on{display:block}
+.note{font-size:13px;line-height:18px;color:var(--g400)}
+.contact-list{margin:32px 0 0;padding:0;list-style:none;display:grid;gap:16px}
+.contact-list li{display:flex;gap:12px;align-items:center;color:var(--g400)}
+.contact-list .ic{stroke:var(--rojo-claro);width:28px;height:28px}
+.contact-list b{color:var(--blanco);font-weight:600}
+
+/* pie */
+footer{background:var(--negro);color:var(--g400);padding:32px max(5vw,16px);border-top:1px solid #27272A}
+footer .wrap{display:flex;gap:16px 32px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.word{font:700 24px var(--display);letter-spacing:-.8px;color:var(--blanco)}
+.word span{color:var(--rojo-claro)}
+footer small{font-size:13px}
+
+@media(max-width:900px){
+.hero .wrap,.two{grid-template-columns:minmax(0,1fr);gap:40px}
+.pillars,.team{grid-template-columns:minmax(0,1fr)}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
+.nav ul{display:none}
+.nav .btn{margin-left:auto}
+}
+@media(max-width:600px){
+.band{padding-top:64px;padding-bottom:64px}
+.hero{padding-top:48px}
+.steps,.row{grid-template-columns:minmax(0,1fr)}
+.nav img{height:42px;width:auto}
+.nav .btn{padding:10px 14px;font-size:14px}
+.form{padding:24px}
+.actions .btn{flex:1 1 100%}
+}
+/* la narrativa aparece a medida que bajas */
+.js main :is(.head > *, .two > div > *, .two > ul > li, .two > form, .pillar, .strip .wrap > *, .steps li, .person, .svc, .sys, .sys-next){opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js main .in{opacity:1 !important;transform:none !important}
+@media(prefers-reduced-motion:reduce){.js main :is(.head > *, .two > div > *, .two > ul > li, .two > form, .pillar, .strip .wrap > *, .steps li, .person, .svc, .sys, .sys-next){transform:none;transition:opacity .4s}}
+/* carril fijo del cohete en toda la página */
+/* el contenido queda en su lugar y por encima; el cohete vuela detrás, de lado a lado */
+.lane{position:fixed;right:max(2vw,12px);top:22vh;width:26vw;height:56vh;pointer-events:none;visibility:hidden}
+main .wrap,footer .wrap{position:relative;z-index:4}
+.land{position:relative;background:var(--negro);color:var(--blanco);padding:64px max(5vw,16px) 0;text-align:center}
+.land .wrap{position:relative;z-index:4}
+.land h2 span{color:var(--rojo-claro)}
+.zone{height:max(420px,62vh)}
+@media(max-width:760px){.lane{top:30vh;width:110px;height:36vh}.zone{height:380px}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a href="#inicio" aria-label="Impulsoft, inicio"><img src="cohete.png" alt="Impulsoft"></a>
+    <ul>
+      <li><a href="#pilares">Qué hacemos</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#sistemas">Sistemas</a></li>
+      <li><a href="#como">Cómo trabajamos</a></li>
+      <li><a href="#equipo">Equipo</a></li>
+    </ul>
+    <a class="btn btn-p" href="#contacto">Quiero impulsar mi negocio</a>
+  </div>
+</nav>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="lane" id="lane" aria-hidden="true"></div>
+
+<section class="scrolly dark" id="inicio" aria-label="Despegue de Impulsoft">
+  <div class="stick" id="stage">
+    <img class="fb" src="cohete.jpg" alt="Cohete de Impulsoft">
+    <div class="shade"></div>
+
+    <div class="beat on">
+      <p class="eyebrow">Agencia de software para negocios y empresas</p>
+      <h1>De lo tradicional a lo <span>digital.</span></h1>
+      <p class="lead">Creamos páginas web, sistemas de inventario, sistemas a la medida y automatizaciones para que tu negocio venda más y trabaje mejor.</p>
+      <div class="actions">
+        <a class="btn btn-p" href="#contacto">Quiero impulsar mi negocio</a>
+        <a class="btn btn-s" href="#pilares">Ver qué hacemos</a>
+      </div>
+    </div>
+    <div class="beat">
+      <p class="eyebrow">01 · Herramientas digitales</p>
+      <h2>Encendemos los motores de tu negocio.</h2>
+      <p class="lead">Páginas web, tiendas en línea, sistemas de inventario, sistemas a la medida y automatizaciones que resuelven los problemas de tu día a día.</p>
+    </div>
+    <div class="beat">
+      <p class="eyebrow">02 · Marketing</p>
+      <h2>Despegamos para que más clientes te vean.</h2>
+      <p class="lead">Google, Maps y redes sociales con estrategia, para que quien busca lo que vendes llegue a ti.</p>
+    </div>
+    <div class="beat">
+      <p class="eyebrow">03 · Acompañamiento</p>
+      <h2>No vuelas solo.</h2>
+      <p class="lead">Te enseñamos a usar cada herramienta y seguimos a tu lado en todo el trayecto.</p>
+    </div>
+    <div class="beat">
+      <p class="eyebrow">Próximo destino</p>
+      <h2>Rumbo a <span>tu negocio.</span></h2>
+      <p class="lead">Sigue bajando: el cohete te acompaña en todo el recorrido hasta llegar.</p>
+      <div class="actions"><a class="btn btn-p" href="#contacto">Quiero impulsar mi negocio</a></div>
+    </div>
+
+    <p class="hint" id="hint">Desliza para despegar</p>
+    <div class="rail" aria-hidden="true"><i id="fill"></i></div>
+  </div>
+</section>
+
+<main>
+<section class="band" id="por-que" data-r="r">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">El reto</p>
+      <h2>Tus clientes ya compran desde el celular. Tu negocio también puede vender ahí.</h2>
+      <p class="lead">Las grandes plataformas están abiertas todo el día y aparecen primero en cada búsqueda. No necesitas ser grande para competir: necesitas estar donde están tus clientes y saber usar las herramientas.</p>
+    </div>
+    <ul class="checks">
+      <li><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><div><b>Que te encuentren</b><span>Aparece en Google, en Maps y en redes cuando alguien busca lo que vendes.</span></div></li>
+      <li><svg class="ic" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><div><b>Que te compren en línea</b><span>Catálogo, pedidos y pagos digitales sin que tengas que estar detrás del mostrador.</span></div></li>
+      <li><svg class="ic" viewBox="0 0 24 24"><path d="M17 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 20v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><div><b>Que vuelvan</b><span>Habla con tus clientes y mantenlos cerca, con mensajes y contenido que sí funcionan.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt" id="pilares" data-r="l">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Qué hacemos</p>
+      <h2>Tres pilares para que tu negocio despegue</h2>
+      <p class="lead">No te vendemos una herramienta y desaparecemos. Construimos contigo, te ayudamos a darte a conocer y te enseñamos a usar todo.</p>
+    </div>
+    <div class="pillars">
+      <article class="pillar">
+        <span class="n">01</span>
+        <h3>Herramientas digitales</h3>
+        <p>El software que tu negocio o empresa necesita para vender, organizarse y ahorrar tiempo.</p>
+        <ul><li>Página web y tienda en línea</li><li>Sistemas de inventario y ventas</li><li>Sistemas a la medida</li><li>Automatizaciones</li></ul>
+      </article>
+      <article class="pillar">
+        <span class="n">02</span>
+        <h3>Marketing</h3>
+        <p>Que más gente conozca tu negocio y llegue hasta tu tienda, física o en línea.</p>
+        <ul><li>Perfil en Google y Maps</li><li>Redes sociales con estrategia</li><li>Contenido para tus productos</li></ul>
+      </article>
+      <article class="pillar k">
+        <span class="tag">Nuestra diferencia</span>
+        <span class="n">03</span>
+        <h3>Acompañamiento</h3>
+        <p>Te enseñamos a usar cada herramienta y seguimos a tu lado cuando surjan dudas.</p>
+        <ul><li>Capacitación paso a paso</li><li>Soporte cuando lo necesites</li><li>Revisamos juntos qué funciona</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="servicios" data-r="r">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Servicios</p>
+      <h2>Software que resuelve problemas reales</h2>
+      <p class="lead">No solo ayudamos a vender en línea. Construimos los sistemas que tu negocio o empresa necesita para organizarse, trabajar sin errores y ahorrar horas cada semana.</p>
+    </div>
+    <div class="svcs">
+      <article class="svc">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>
+        <h3>Sistemas de inventario</h3>
+        <p>Controla entradas, salidas y existencias en tiempo real. Sabe qué se vende, qué falta y cuándo pedir.</p>
+        <small><b>Ideal para:</b> tiendas, bodegas, distribuidoras y restaurantes.</small>
+      </article>
+      <article class="svc k">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>
+        <h3>Sistemas a la medida</h3>
+        <p>¿Tienes un problema que ningún programa resuelve? Lo analizamos contigo y construimos la solución exacta para tu forma de trabajar.</p>
+        <small><b>Por ejemplo:</b> agendas, cotizadores, control de pedidos o de personal.</small>
+      </article>
+      <article class="svc">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+        <h3>Automatizaciones</h3>
+        <p>Deja que el software haga las tareas repetitivas: reportes, mensajes, facturas y datos que pasas a mano de un lado a otro.</p>
+        <small><b>Resultado:</b> menos trabajo manual y menos errores.</small>
+      </article>
+      <article class="svc">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <h3>Páginas web y tiendas en línea</h3>
+        <p>Tu negocio abierto todo el día: catálogo, pedidos por WhatsApp y pagos digitales.</p>
+        <small><b>Ideal para:</b> vender más y llegar a nuevos clientes.</small>
+      </article>
+    </div>
+    <p class="who">Trabajamos con <b>emprendimientos, negocios y empresas</b> de todos los tamaños.</p>
+  </div>
+</section>
+
+<section class="band alt" id="sistemas" data-r="l">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Nuestros sistemas</p>
+      <h2>Sistemas que ya están funcionando</h2>
+      <p class="lead">Estos son algunos de los sistemas que hemos construido. Conócelos y mira lo que podemos hacer por tu negocio.</p>
+    </div>
+    <div class="sys-grid">
+      <article class="sys">
+        <div class="shot" aria-hidden="true"><i></i><div class="tagline">Su cuaderno de caja, ahora en el celular.</div></div>
+        <h3>Cuentas Claras</h3>
+        <p>La app de caja para tiendas y negocios: cuadra la base, el efectivo y los pagos del día sin cuaderno ni calculadora.</p>
+        <ul class="feats">
+          <li><b>El cierre del día en minutos.</b> Base, efectivo y pagos, todo cuadrado.</li>
+          <li><b>Pagos Nequi con una foto.</b> La app lee el comprobante por ti.</li>
+          <li><b>Fiados y deudores al día.</b> Sabe quién te debe y cuándo te paga.</li>
+        </ul>
+        <ul class="tags"><li>Funciona sin internet</li><li>Se guarda solo</li><li>Se instala como app</li></ul>
+        <div><a class="btn btn-p" href="https://cuentasclaras.impulsoft.online/entrar" target="_blank" rel="noopener">Entrar a Cuentas Claras</a></div>
+      </article>
+      <div class="sys-next">
+        <h3>Más sistemas en camino</h3>
+        <p>Aquí iremos sumando cada sistema que construyamos. ¿Tienes un problema que ningún programa resuelve? Puede ser el próximo.</p>
+        <a class="btn btn-p" href="#contacto">Quiero un sistema para mi negocio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="strip" data-r="r">
+  <div class="wrap">
+    <div>
+      <h2>No te dejamos solo con la herramienta.</h2>
+      <p>Te enseñamos a usar cada herramienta hasta que la manejes con confianza.</p>
+    </div>
+    <a class="btn btn-w" href="#contacto">Hablemos de tu negocio</a>
+  </div>
+</section>
+
+<section class="band" id="como" data-r="l">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Cómo trabajamos</p>
+      <h2>Del primer café al primer pedido en línea</h2>
+    </div>
+    <ol class="steps">
+      <li><h3>Conversamos</h3><p>Conocemos tu negocio, cómo vendes hoy y qué quieres lograr.</p></li>
+      <li><h3>Armamos el plan</h3><p>Elegimos juntos las herramientas y acciones que más te sirven.</p></li>
+      <li><h3>Construimos</h3><p>Creamos tu página, tienda o sistema y lo dejamos listo para usar.</p></li>
+      <li><h3>Te acompañamos</h3><p>Te enseñamos a usarlo y seguimos contigo mientras creces.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band alt" id="equipo" data-r="r">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Equipo</p>
+      <h2>Las personas detrás del impulso</h2>
+    </div>
+    <div class="team">
+      <div class="person"><div class="av">B</div><div><b>Brayan</b><span>Equipo Impulsoft</span></div></div>
+      <div class="person"><div class="av">F</div><div><b>Fabian</b><span>Equipo Impulsoft</span></div></div>
+      <div class="person"><div class="av">L</div><div><b>Laura</b><span>Equipo Impulsoft</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="contacto" data-r="r">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">Contacto</p>
+      <h2>¿Listo para dar el siguiente paso?</h2>
+      <p class="lead">Cuéntanos de tu negocio. Te escribimos para agendar una conversación sin costo y ver juntos por dónde empezar.</p>
+      <ul class="contact-list">
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg><span><b>WhatsApp:</b> pendiente</span></li>
+        <li><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><b>Correo:</b> pendiente</span></li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Dónde:</b> Colombia</span></li>
+      </ul>
+    </div>
+    <form class="form" id="f" novalidate>
+      <div class="row">
+        <div><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="name" required placeholder="Ej. Marta Gómez"></div>
+        <div><label for="negocio">Tu negocio</label><input id="negocio" name="negocio" required placeholder="Ej. Panadería La Espiga"></div>
+      </div>
+      <div><label for="tel">WhatsApp</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Ej. 300 123 4567"></div>
+      <div><label for="interes">¿Qué necesitas primero?</label>
+        <select id="interes" name="interes">
+          <option>Vender en línea</option><option>Un sistema de inventario</option><option>Un sistema a la medida para un problema</option><option>Automatizar tareas o procesos</option><option>Que me encuentren en Google y redes</option><option>Aún no lo sé, quiero asesoría</option>
+        </select></div>
+      <div><label for="msg">Cuéntanos un poco más (opcional)</label><textarea id="msg" name="msg" placeholder="¿Qué vendes y cómo vendes hoy?"></textarea></div>
+      <button class="btn btn-p" type="submit">Quiero impulsar mi negocio</button>
+      <div class="ok" id="ok" role="status" aria-live="polite"></div>
+      <p class="note">Vista previa: este formulario aún no está conectado y no envía datos.</p>
+    </form>
+  </div>
+</section>
+
+<section class="land" id="destino" aria-label="Destino final">
+  <div class="wrap">
+    <p class="eyebrow">Destino final</p>
+    <h2>Llegamos a <span>tu negocio.</span></h2>
+  </div>
+  <div class="zone" id="zone" aria-hidden="true"></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="word">Impul<span>soft</span></span>
+    <small>De lo tradicional a lo digital. Hecho en Colombia.</small>
+    <small>© 2026 Impulsoft</small>
+  </div>
+</footer>
+
+<script>
+{
+  // Revelar cada bloque cuando entra en pantalla, uno tras otro
+  const items = document.querySelectorAll('main :is(.head > *, .two > div > *, .two > ul > li, .two > form, .pillar, .strip .wrap > *, .steps li, .person, .svc, .sys, .sys-next)');
+  if ('IntersectionObserver' in window) {
+    const seen = new IntersectionObserver(es => {
+      es.filter(e => e.isIntersecting).forEach((e, i) => {
+        e.target.style.transitionDelay = (i * 110) + 'ms';
+        e.target.classList.add('in');
+        seen.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: .15 });
+    items.forEach(el => seen.observe(el));
+  } else items.forEach(el => el.classList.add('in'));
+
+  const f = document.getElementById('f');
+  const ok = document.getElementById('ok');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const req = ['nombre', 'negocio', 'tel'].map(id => document.getElementById(id));
+    const empty = req.find(el => !el.value.trim());
+    req.forEach(el => el.style.borderColor = el.value.trim() ? '' : '#FF3B30');
+    if (empty) { empty.focus(); ok.textContent = 'Completa tu nombre, tu negocio y tu WhatsApp.'; ok.classList.add('on'); return; }
+    const n = document.getElementById('nombre').value.trim().split(' ')[0];
+    ok.textContent = '¡Gracias, ' + n + '! Cuando el formulario esté conectado, aquí te confirmaremos que recibimos tus datos.';
+    ok.classList.add('on');
+  });
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+  const scrolly = document.getElementById('inicio');
+  const contact = document.getElementById('destino');
+  const lane = document.getElementById('lane');
+  const zone = document.getElementById('zone');
+  const beats = [...document.querySelectorAll('.beat')];
+  const fill = document.getElementById('fill');
+  const hint = document.getElementById('hint');
+  const nav = document.querySelector('.nav');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cl = x => Math.min(1, Math.max(0, x));
+  const sm = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const mix = (a, b, t) => a + (b - a) * t;
+
+  // Progreso: portada (target), viaje por la página (C) y aterrizaje en el contacto (L)
+  let target = 0, C = 0, L = 0;
+  const readScroll = () => {
+    const vh = innerHeight;
+    const r = scrolly.getBoundingClientRect();
+    target = cl(-r.top / Math.max(1, r.height - vh));
+    const i = target < .26 ? 0 : target < .49 ? 1 : target < .72 ? 2 : target < .9 ? 3 : 4;
+    beats.forEach((b, k) => b.classList.toggle('on', k === i));
+    fill.style.width = (target * 100) + '%';
+    hint.style.opacity = target > .02 ? 0 : 1;
+    const heroEnd = scrollY + r.bottom - vh;
+    const ct = contact.getBoundingClientRect().top;
+    C = cl((scrollY - heroEnd) / Math.max(1, scrollY + ct - vh - heroEnd));
+    const maxS = document.documentElement.scrollHeight - vh;
+    L = scrollY >= maxS - 2 ? 1 : cl((vh - ct) / (vh * .85));
+    nav.classList.toggle('solid', r.bottom <= nav.offsetHeight);
+  };
+  addEventListener('scroll', readScroll, { passive: true });
+  addEventListener('resize', readScroll);
+  readScroll();
+
+  try {
+    if (!window.THREE) throw new Error('sin three');
+    const T = THREE;
+    const canvas = document.getElementById('gl');
+    const R = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    R.setPixelRatio(Math.min(devicePixelRatio, 2));
+    R.setClearColor(0x000000, 0);
+    R.outputEncoding = T.sRGBEncoding;
+    R.toneMapping = T.ACESFilmicToneMapping;
+    R.toneMappingExposure = 1.05;
+    const lin = h => new T.Color(h).convertSRGBToLinear();
+
+    const S = new T.Scene();
+    const cam = new T.PerspectiveCamera(35, 1, .1, 400);
+
+    // Estudio de luces para los reflejos del metal
+    const env = new T.Scene();
+    env.add(new T.Mesh(new T.SphereGeometry(20, 32, 16), new T.MeshBasicMaterial({ color: 0x020202, side: T.BackSide })));
+    const panel = (w, h, col, k, x, y, z) => {
+      const p = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(col).multiplyScalar(k), side: T.DoubleSide }));
+      p.position.set(x, y, z); p.lookAt(0, 0, 0); env.add(p);
+    };
+    panel(10, 4, 0xffffff, 5, 0, 12, 4);
+    panel(3, 14, 0xffffff, 3.2, -12, 2, 5);
+    panel(2, 14, 0xff2a1a, 4, 12, 0, -4);
+    panel(14, 2, 0xffffff, 1.4, 0, -1, -14);
+    panel(8, 3, 0xffb070, 1.2, 0, -10, 6);
+    const pm = new T.PMREMGenerator(R);
+    S.environment = pm.fromScene(env, .02).texture;
+
+    // Materiales
+    const mWhite = new T.MeshPhysicalMaterial({ color: lin(0xf4f4f2), metalness: .35, roughness: .2, clearcoat: 1, clearcoatRoughness: .06 });
+    const mRed = new T.MeshPhysicalMaterial({ color: lin(0xE10600), metalness: .55, roughness: .22, clearcoat: 1, clearcoatRoughness: .04 });
+    const mBlack = new T.MeshPhysicalMaterial({ color: lin(0x121214), metalness: .85, roughness: .28, clearcoat: .7, clearcoatRoughness: .1 });
+    const mChrome = new T.MeshStandardMaterial({ color: lin(0xd8d8dc), metalness: 1, roughness: .1 });
+    const mDark = new T.MeshStandardMaterial({ color: lin(0x3a3a3f), metalness: 1, roughness: .32, side: T.DoubleSide });
+    const mGlass = new T.MeshPhysicalMaterial({ color: lin(0x0d1a24), metalness: .2, roughness: .02, clearcoat: 1, clearcoatRoughness: 0, envMapIntensity: 2.2 });
+    const mWall = new T.MeshPhysicalMaterial({ color: lin(0xf4f4f2), metalness: 0, roughness: .55, clearcoat: .2 });
+
+    // Cohete
+    const rig = new T.Group(), rocket = new T.Group();
+    rig.add(rocket); S.add(rig);
+    const V = (x, y) => new T.Vector2(x, y);
+    const lathe = (pts, mat) => { const m = new T.Mesh(new T.LatheGeometry(new T.SplineCurve(pts).getPoints(64), 96), mat); rocket.add(m); return m; };
+    lathe([V(.5, -1.6), V(.66, -1.3), V(.75, -.7), V(.78, 0), V(.76, .6), V(.705, 1.02)], mWhite);
+    lathe([V(.705, 1.0), V(.66, 1.35), V(.55, 1.7), V(.38, 2.02), V(.18, 2.3), V(.001, 2.46)], mRed);
+    lathe([V(.43, -1.56), V(.4, -1.72), V(.47, -1.95), V(.58, -2.12)], mDark);
+    const base = new T.Mesh(new T.CircleGeometry(.52, 48), mDark); base.rotation.x = Math.PI / 2; base.position.y = -1.6; rocket.add(base);
+    const band = (y, r) => { const b = new T.Mesh(new T.TorusGeometry(r, .03, 12, 96), mBlack); b.rotation.x = Math.PI / 2; b.position.y = y; rocket.add(b); };
+    band(1.02, .71); band(-1.3, .665);
+    const ring = new T.Mesh(new T.TorusGeometry(.27, .055, 24, 72), mBlack); ring.position.set(0, .35, .76); rocket.add(ring);
+    const inner = new T.Mesh(new T.TorusGeometry(.215, .015, 12, 72), mChrome); inner.position.set(0, .35, .8); rocket.add(inner);
+    const glass = new T.Mesh(new T.SphereGeometry(.22, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), mGlass);
+    glass.scale.y = .4; glass.rotation.x = Math.PI / 2; glass.position.set(0, .35, .75); rocket.add(glass);
+    const fs = new T.Shape();
+    fs.moveTo(0, .55); fs.quadraticCurveTo(.55, .1, .8, -.55); fs.lineTo(.9, -1.25); fs.quadraticCurveTo(.6, -1.05, 0, -.95); fs.lineTo(0, .55);
+    const fg = new T.ExtrudeGeometry(fs, { depth: .07, bevelEnabled: true, bevelThickness: .025, bevelSize: .025, bevelSegments: 4, curveSegments: 24 });
+    fg.translate(0, 0, -.035);
+    for (let i = 0; i < 3; i++) {
+      const h = new T.Group(); h.rotation.y = Math.PI / 2 + i * Math.PI * 2 / 3;
+      const f = new T.Mesh(fg, i === 0 ? mBlack : mRed); f.position.set(.6, -.55, 0); h.add(f); rocket.add(h);
+    }
+    const glowMat = new T.MeshBasicMaterial({ color: new T.Color(0xffa050).multiplyScalar(3), transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false });
+    const glow = new T.Mesh(new T.CircleGeometry(.5, 48), glowMat); glow.rotation.x = Math.PI / 2; glow.position.y = -1.98; rocket.add(glow);
+
+    // Suelo que se desvanece en los bordes
+    const G = -2.18;
+    const gc = document.createElement('canvas'); gc.width = gc.height = 256;
+    const gx = gc.getContext('2d'); const gr = gx.createRadialGradient(128, 128, 0, 128, 128, 128);
+    gr.addColorStop(0, '#fff'); gr.addColorStop(.5, '#fff'); gr.addColorStop(1, '#000');
+    gx.fillStyle = gr; gx.fillRect(0, 0, 256, 256);
+    const groundMat = new T.MeshStandardMaterial({ color: lin(0x18181b), metalness: .55, roughness: .45, alphaMap: new T.CanvasTexture(gc), transparent: true, depthWrite: false });
+
+    // Origen: plataforma de despegue
+    const ground = new T.Mesh(new T.CircleGeometry(12, 64), groundMat); ground.rotation.x = -Math.PI / 2; ground.position.y = G; S.add(ground);
+    const pad = new T.Mesh(new T.CylinderGeometry(1.6, 1.7, .08, 64), mDark); pad.position.y = G + .04; S.add(pad);
+    const padRing = new T.Mesh(new T.TorusGeometry(1.65, .035, 12, 96), mRed); padRing.rotation.x = Math.PI / 2; padRing.position.y = G + .09; S.add(padRing);
+
+    // Destino: tu negocio
+    const DG = 80;
+    const dest = new T.Group(); dest.position.set(4, DG, 0); S.add(dest);
+    const g2 = new T.Mesh(new T.CircleGeometry(10, 64), groundMat); g2.rotation.x = -Math.PI / 2; dest.add(g2);
+    const box = (w, h, d, m, x, y, z) => { const o = new T.Mesh(new T.BoxGeometry(w, h, d), m); o.position.set(x, y, z); dest.add(o); return o; };
+    box(3.2, 2.4, 2.2, mWall, 0, 1.2, 0);
+    box(3.5, .18, 2.5, mBlack, 0, 2.49, 0);
+    const sc = document.createElement('canvas'); sc.width = 1024; sc.height = 220;
+    const sx = sc.getContext('2d');
+    const signTex = new T.CanvasTexture(sc); signTex.encoding = T.sRGBEncoding;
+    const drawSign = () => {
+      sx.fillStyle = '#E10600'; sx.fillRect(0, 0, 1024, 220);
+      sx.fillStyle = '#fff'; sx.font = '700 120px "Space Grotesk", Inter, sans-serif';
+      sx.textAlign = 'center'; sx.textBaseline = 'middle'; sx.fillText('TU NEGOCIO', 512, 118);
+      signTex.needsUpdate = true;
+    };
+    drawSign();
+    if (document.fonts) document.fonts.ready.then(drawSign);
+    const sign = new T.Mesh(new T.PlaneGeometry(2.6, .56), new T.MeshBasicMaterial({ map: signTex, toneMapped: false }));
+    sign.position.set(0, 2.06, 1.111); dest.add(sign);
+    for (let i = 0; i < 6; i++) { const s = box(.5333, .05, .95, i % 2 ? mWall : mRed, -1.333 + i * .5333, 1.6, 1.52); s.rotation.x = .38; }
+    box(.8, 1.35, .06, mBlack, -.85, .675, 1.11);
+    const win = new T.Mesh(new T.BoxGeometry(1.3, .85, .06), new T.MeshStandardMaterial({ color: lin(0x2a2018), emissive: lin(0xffc27a), emissiveIntensity: .9, roughness: .2, metalness: .1 }));
+    win.position.set(.6, .85, 1.11); dest.add(win);
+    const warm = new T.PointLight(0xffb36b, 1.4, 7, 2); warm.position.set(.6, 1, 2.2); dest.add(warm);
+    const pad2 = new T.Mesh(new T.CylinderGeometry(1.2, 1.3, .08, 64), mDark); pad2.position.set(2.9, .04, .6); dest.add(pad2);
+    const ring2 = new T.Mesh(new T.TorusGeometry(1.25, .035, 12, 96), mRed); ring2.rotation.x = Math.PI / 2; ring2.position.set(2.9, .09, .6); dest.add(ring2);
+
+    // Estrellas (solo sobre fondos oscuros)
+    const sg = new T.BufferGeometry(), sp = new Float32Array(2200 * 3);
+    for (let i = 0; i < 2200; i++) { sp[i * 3] = -40 + Math.random() * 80; sp[i * 3 + 1] = 3 + Math.random() * 110; sp[i * 3 + 2] = -12 - Math.random() * 40; }
+    sg.setAttribute('position', new T.BufferAttribute(sp, 3));
+    const starMat = new T.PointsMaterial({ color: lin(0x9a9aa2), size: .09, transparent: true, opacity: .85, depthWrite: false });
+    S.add(new T.Points(sg, starMat));
+
+    // Los tres pilares como planetas en la ruta del cohete
+    const label = (txt) => {
+      const c = document.createElement('canvas'); c.width = 256; c.height = 128;
+      const x = c.getContext('2d'); const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding;
+      const draw = () => { x.clearRect(0, 0, 256, 128); x.fillStyle = '#FF3B30'; x.font = '700 96px "Space Grotesk", Inter, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 128, 68); tex.needsUpdate = true; };
+      draw(); if (document.fonts) document.fonts.ready.then(draw);
+      const s = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false }));
+      s.scale.set(1.6, .8, 1); return s;
+    };
+    const planets = [];
+    const mkPlanet = (n, pos, r, mat) => {
+      const g = new T.Group(); g.position.copy(pos); S.add(g);
+      const body = new T.Mesh(new T.SphereGeometry(r, 64, 48), mat); body.rotation.z = .35; g.add(body);
+      const tag = label(n); tag.position.set(0, r + .9, 0); g.add(tag);
+      const P = { g, body, pos, r }; planets.push(P); return P;
+    };
+    // Utilidades para dibujar íconos y pantallas
+    const mkTex = (w, h, fn) => {
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const x = c.getContext('2d'); const tx = new T.CanvasTexture(c); tx.encoding = T.sRGBEncoding;
+      const d = () => { x.clearRect(0, 0, w, h); fn(x, w, h); tx.needsUpdate = true; };
+      d(); if (document.fonts) document.fonts.ready.then(d); return tx;
+    };
+    const rr = (x, X, Y, W, H, R) => { x.beginPath(); x.moveTo(X + R, Y); x.arcTo(X + W, Y, X + W, Y + H, R); x.arcTo(X + W, Y + H, X, Y + H, R); x.arcTo(X, Y + H, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath(); };
+    const icon = (tx, s) => { const sp = new T.Sprite(new T.SpriteMaterial({ map: tx, transparent: true, depthWrite: false, toneMapped: false })); sp.scale.set(s, s, 1); return sp; };
+    const screen = (w, h, tx) => new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: tx, toneMapped: false }));
+    const orbit = (P, items, R) => {
+      P.spin = new T.Group(); P.g.add(P.spin);
+      items.forEach((o, i) => {
+        const an = i / items.length * Math.PI * 2;
+        o.position.set(Math.cos(an) * R, (i % 2 ? .45 : -.35), Math.sin(an) * R);
+        P.spin.add(o);
+      });
+    };
+
+    // 01 Herramientas digitales: web, tienda en el celular, inventario y automatización
+    const p1 = mkPlanet('01', new T.Vector3(-3.6, 12.5, -2.5), 2.4, new T.MeshPhysicalMaterial({ color: lin(0xE10600), metalness: .25, roughness: .35, clearcoat: .7, clearcoatRoughness: .2 }));
+    const webTex = mkTex(512, 320, (x, w, h) => {
+      x.fillStyle = '#fff'; x.fillRect(0, 0, w, h);
+      x.fillStyle = '#E10600'; x.fillRect(0, 0, w, 46);
+      x.fillStyle = '#fff'; x.font = '700 26px "Space Grotesk", sans-serif'; x.fillText('Impulsoft', 18, 32);
+      x.fillStyle = '#0B0B0C'; x.font = '700 38px "Space Grotesk", sans-serif'; x.fillText('Tu tienda', 24, 110);
+      x.fillStyle = '#A1A1AA'; for (let i = 0; i < 3; i++) x.fillRect(24, 132 + i * 20, 220 - i * 40, 10);
+      x.fillStyle = '#E10600'; rr(x, 24, 214, 150, 44, 10); x.fill();
+      x.fillStyle = '#F6F6F5'; rr(x, 290, 80, 196, 200, 16); x.fill();
+      x.fillStyle = '#E10600'; x.beginPath(); x.arc(388, 170, 50, 0, 7); x.fill();
+    });
+    const shopTex = mkTex(200, 380, (x, w, h) => {
+      x.fillStyle = '#fff'; x.fillRect(0, 0, w, h);
+      x.fillStyle = '#0B0B0C'; x.font = '700 24px "Space Grotesk", sans-serif'; x.fillText('Catálogo', 16, 44);
+      for (let i = 0; i < 4; i++) { const cx = 16 + (i % 2) * 90, cy = 66 + Math.floor(i / 2) * 120; x.fillStyle = '#F6F6F5'; rr(x, cx, cy, 78, 100, 10); x.fill(); x.fillStyle = i % 3 ? '#0B0B0C' : '#E10600'; x.beginPath(); x.arc(cx + 39, cy + 44, 22, 0, 7); x.fill(); }
+      x.fillStyle = '#E10600'; rr(x, 16, 316, 168, 44, 10); x.fill();
+      x.fillStyle = '#fff'; x.font = '600 20px Inter, sans-serif'; x.fillText('Pedir', 74, 345);
+    });
+    const laptop = new T.Group();
+    const lb = new T.Mesh(new T.BoxGeometry(1.3, .06, .85), mChrome); laptop.add(lb);
+    const lid = new T.Group(); lid.position.set(0, .03, -.42); lid.rotation.x = -.22; laptop.add(lid);
+    const ls1 = new T.Mesh(new T.BoxGeometry(1.3, .82, .04), mDark); ls1.position.y = .41; lid.add(ls1);
+    const lsc = screen(1.2, .72, webTex); lsc.position.set(0, .41, .025); lid.add(lsc);
+    const phone = new T.Group();
+    phone.add(new T.Mesh(new T.BoxGeometry(.5, .95, .06), mBlack));
+    const psc = screen(.44, .86, shopTex); psc.position.z = .032; phone.add(psc);
+    const stock = new T.Group();
+    [[0, 0], [.42, 0], [.21, .4]].forEach(([bx, by]) => {
+      const bxm = new T.Mesh(new T.BoxGeometry(.38, .38, .38), mWall); bxm.position.set(bx - .21, by, 0); stock.add(bxm);
+      const tape = new T.Mesh(new T.BoxGeometry(.39, .07, .39), mRed); tape.position.set(bx - .21, by + .05, 0); stock.add(tape);
+    });
+    const gear = new T.Group();
+    const gc2 = new T.Mesh(new T.CylinderGeometry(.34, .34, .14, 32), mWhite); gc2.rotation.x = Math.PI / 2; gear.add(gc2);
+    for (let i = 0; i < 8; i++) { const tth = new T.Mesh(new T.BoxGeometry(.14, .16, .14), mWhite); const an = i / 8 * Math.PI * 2; tth.position.set(Math.cos(an) * .4, Math.sin(an) * .4, 0); tth.rotation.z = an; gear.add(tth); }
+    const hub = new T.Mesh(new T.CylinderGeometry(.12, .12, .16, 24), mRed); hub.rotation.x = Math.PI / 2; gear.add(hub);
+    gear.userData.turn = true;
+    orbit(p1, [laptop, phone, stock, gear], 3.5);
+    p1.spin.rotation.x = .25;
+
+    // 02 Marketing: cámaras, TikTok, me gusta, ubicación en el mapa y megáfono
+    const p2 = mkPlanet('02', new T.Vector3(4.4, 24.5, -2.5), 2.1, new T.MeshPhysicalMaterial({ color: lin(0xe9e9ec), metalness: .1, roughness: .45, clearcoat: .5 }));
+    const mkCam = () => {
+      const g = new T.Group();
+      g.add(new T.Mesh(new T.BoxGeometry(.9, .6, .45), mBlack));
+      const lens = new T.Mesh(new T.CylinderGeometry(.24, .26, .32, 32), mChrome); lens.rotation.x = Math.PI / 2; lens.position.z = .36; g.add(lens);
+      const gl = new T.Mesh(new T.CircleGeometry(.18, 32), mGlass); gl.position.z = .521; g.add(gl);
+      const top = new T.Mesh(new T.BoxGeometry(.3, .14, .3), mBlack); top.position.set(-.2, .37, 0); g.add(top);
+      const btn = new T.Mesh(new T.CylinderGeometry(.06, .06, .06, 16), mRed); btn.position.set(.28, .33, 0); g.add(btn);
+      return g;
+    };
+    const tiktok = icon(mkTex(256, 256, (x, w) => {
+      x.fillStyle = '#0B0B0C'; rr(x, 8, 8, 240, 240, 56); x.fill();
+      const note = (dx, dy, col) => {
+        x.save(); x.translate(dx, dy); x.fillStyle = col; x.strokeStyle = col;
+        x.fillRect(126, 52, 28, 118);
+        x.beginPath(); x.arc(106, 170, 40, 0, 7); x.fill();
+        x.fillStyle = '#0B0B0C'; x.beginPath(); x.arc(106, 170, 16, 0, 7); x.fill();
+        x.lineWidth = 26; x.lineCap = 'round'; x.beginPath(); x.moveTo(142, 62); x.quadraticCurveTo(150, 104, 196, 106); x.stroke();
+        x.restore();
+      };
+      note(-7, -5, '#25F4EE'); note(7, 5, '#FE2C55'); note(0, 0, '#FFFFFF');
+    }), 1.2);
+    const heart = icon(mkTex(256, 256, (x) => {
+      x.fillStyle = '#FF3B30'; x.beginPath(); x.arc(128, 128, 116, 0, 7); x.fill();
+      x.fillStyle = '#fff'; x.beginPath(); x.moveTo(128, 196); x.bezierCurveTo(40, 136, 60, 60, 128, 98); x.bezierCurveTo(196, 60, 216, 136, 128, 196); x.fill();
+    }), .85);
+    const pin = icon(mkTex(256, 256, (x) => {
+      x.fillStyle = '#E10600'; x.beginPath(); x.arc(128, 100, 76, Math.PI * .85, Math.PI * .15); x.lineTo(128, 240); x.closePath(); x.fill();
+      x.fillStyle = '#fff'; x.beginPath(); x.arc(128, 100, 30, 0, 7); x.fill();
+    }), .95);
+    const mega = new T.Group();
+    const horn = new T.Mesh(new T.CylinderGeometry(.36, .12, .75, 32, 1, true), new T.MeshPhysicalMaterial({ color: lin(0xE10600), metalness: .5, roughness: .25, clearcoat: 1, side: T.DoubleSide }));
+    horn.rotation.z = -Math.PI / 2; mega.add(horn);
+    const hnd = new T.Mesh(new T.BoxGeometry(.1, .32, .1), mBlack); hnd.position.set(-.18, -.2, 0); mega.add(hnd);
+    orbit(p2, [mkCam(), tiktok, heart, mkCam(), pin, mega], 3.3);
+    p2.spin.rotation.x = .2;
+
+    // 03 Acompañamiento: personas, conversación, capacitación y la luna que lo acompaña
+    const p3 = mkPlanet('03', new T.Vector3(-3.6, 36.5, -2.5), 2.3, new T.MeshPhysicalMaterial({ color: lin(0x1a1a1d), metalness: .6, roughness: .3, clearcoat: 1, clearcoatRoughness: .08 }));
+    const person = (mat) => {
+      const g = new T.Group();
+      const b = new T.Mesh(new T.CylinderGeometry(.16, .24, .55, 24), mat); g.add(b);
+      const hd = new T.Mesh(new T.SphereGeometry(.15, 24, 16), mWall); hd.position.y = .42; g.add(hd);
+      return g;
+    };
+    const duo = new T.Group();
+    const pa = person(mRed); pa.position.x = -.22; duo.add(pa);
+    const pb = person(mWhite); pb.position.x = .22; pb.scale.setScalar(.85); duo.add(pb);
+    const bubble = (txt, bg, fg) => icon(mkTex(512, 200, (x) => {
+      x.fillStyle = bg; rr(x, 8, 8, 496, 150, 40); x.fill();
+      x.beginPath(); x.moveTo(90, 150); x.lineTo(70, 196); x.lineTo(140, 154); x.fill();
+      x.fillStyle = fg; x.font = '700 50px "Space Grotesk", Inter, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 256, 86);
+    }), 1);
+    const b1 = bubble('¿Cómo lo uso?', '#FFFFFF', '#0B0B0C'); b1.scale.set(1.6, .62, 1);
+    const b2 = bubble('¡Te enseñamos!', '#E10600', '#FFFFFF'); b2.scale.set(1.6, .62, 1);
+    const cap = new T.Group();
+    const board = new T.Mesh(new T.BoxGeometry(.62, .05, .62), mBlack); board.rotation.y = Math.PI / 4; board.position.y = .18; cap.add(board);
+    const crown = new T.Mesh(new T.CylinderGeometry(.22, .25, .2, 24), mBlack); crown.position.y = .06; cap.add(crown);
+    const tassel = new T.Mesh(new T.CylinderGeometry(.025, .025, .28, 8), mRed); tassel.position.set(.28, .02, 0); cap.add(tassel);
+    const moon = new T.Mesh(new T.SphereGeometry(.45, 32, 24), mRed);
+    orbit(p3, [duo, b1, cap, b2, moon], 3.4);
+    p3.spin.rotation.x = .2;
+    // Ruta: despega, pasa junto a cada planeta de lado a lado y sigue hacia arriba
+    const route = new T.CatmullRomCurve3([
+      new T.Vector3(0, 0, 0), new T.Vector3(0, 4, 0), new T.Vector3(2, 12.5, .5),
+      new T.Vector3(-2, 24.5, .5), new T.Vector3(2, 36.5, .5), new T.Vector3(2.2, 44, 0)
+    ]);
+    const pt = new T.Vector3(), tg = new T.Vector3();
+
+    // Luces dinámicas
+    S.add(new T.HemisphereLight(0x8090a0, 0x080808, .35));
+    const key = new T.DirectionalLight(0xffffff, 2.4); S.add(key, key.target);
+    const rim = new T.DirectionalLight(lin(0xff3b30), 2.2); S.add(rim, rim.target);
+    const fireL = new T.PointLight(0xff7a2a, 0, 14, 2); S.add(fireL);
+
+    // Partículas: fuego y vapor
+    const VS = 'attribute float aAge;attribute float aSize;varying float vAge;uniform float uScale;void main(){vAge=aAge;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=aSize*uScale/max(.1,-mv.z);gl_Position=projectionMatrix*mv;}';
+    const FIRE = 'varying float vAge;uniform float uA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float s=pow(1.-d*2.,1.6);vec3 c=mix(vec3(1.,.93,.75),vec3(1.,.42,.06),smoothstep(0.,.35,vAge));c=mix(c,vec3(.75,.04,0.),smoothstep(.35,.85,vAge));gl_FragColor=vec4(c*1.6,min(1.,s*(1.-vAge)*uA));}';
+    const STEAM = 'varying float vAge;uniform float uA;uniform float uB;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float s=smoothstep(.5,0.,d);s*=s;float a=s*sin(3.14159*vAge)*uA;vec3 c=mix(vec3(.62,.63,.66),vec3(1.,.5,.25),uB*(1.-vAge));gl_FragColor=vec4(c,a);}';
+    const mkPts = (N, frag, blend) => {
+      const g = new T.BufferGeometry();
+      const P = { N, pos: new Float32Array(N * 3), vel: new Float32Array(N * 3), age: new Float32Array(N).fill(1), size: new Float32Array(N), life: new Float32Array(N).fill(1), base: new Float32Array(N), g };
+      g.setAttribute('position', new T.BufferAttribute(P.pos, 3));
+      g.setAttribute('aAge', new T.BufferAttribute(P.age, 1));
+      g.setAttribute('aSize', new T.BufferAttribute(P.size, 1));
+      P.mat = new T.ShaderMaterial({ uniforms: { uScale: { value: 1 }, uA: { value: 0 }, uB: { value: 0 } }, vertexShader: VS, fragmentShader: frag, transparent: true, depthWrite: false, blending: blend });
+      const pts = new T.Points(g, P.mat); pts.frustumCulled = false; S.add(pts);
+      return P;
+    };
+    const F = mkPts(1600, FIRE, T.AdditiveBlending);
+    const St = mkPts(600, STEAM, T.NormalBlending);
+    const noz = new T.Vector3(), down = new T.Vector3(), tmp = new T.Vector3();
+    let fAcc = 0, sAcc = 0, vAcc = 0, gY = G;
+
+    const step = (P, dt, drag, grow, collide) => {
+      for (let i = 0; i < P.N; i++) {
+        if (P.age[i] >= 1) continue;
+        const j = i * 3;
+        P.age[i] += dt / P.life[i];
+        P.pos[j] += P.vel[j] * dt; P.pos[j + 1] += P.vel[j + 1] * dt; P.pos[j + 2] += P.vel[j + 2] * dt;
+        const k = 1 - drag * dt; P.vel[j] *= k; P.vel[j + 1] *= k; P.vel[j + 2] *= k;
+        if (collide && P.pos[j + 1] < gY + .05 && P.pos[j + 1] > gY - 3) {
+          P.pos[j + 1] = gY + .05;
+          const vx = P.vel[j], vz = P.vel[j + 2], r = Math.hypot(vx, vz) + .001, s = Math.abs(P.vel[j + 1]) * .7;
+          P.vel[j] += vx / r * s; P.vel[j + 2] += vz / r * s; P.vel[j + 1] = .4;
+        }
+        if (P.age[i] >= 1) { P.age[i] = 1; P.size[i] = 0; } else P.size[i] = P.base[i] * (.5 + P.age[i] * grow);
+      }
+    };
+    const spawn = (P, fn) => {
+      for (let i = 0; i < P.N; i++) if (P.age[i] >= 1) { fn(i, i * 3); P.age[i] = 0; return; }
+    };
+
+    const size = () => {
+      const w = innerWidth, h = innerHeight;
+      R.setSize(w, h, false);
+      cam.aspect = w / h; cam.fov = w / h < .8 ? 42 : 35; cam.updateProjectionMatrix();
+      const s = h * R.getPixelRatio() / (2 * Math.tan(cam.fov * Math.PI / 360));
+      F.mat.uniforms.uScale.value = s; St.mat.uniforms.uScale.value = s;
+    };
+    addEventListener('resize', size); size();
+
+    // Encuadre: el punto de interés se proyecta en el centro de una zona de la pantalla
+    const lerpRect = (a, b, t) => ({ l: mix(a.l, b.l, t), t: mix(a.t, b.t, t), w: mix(a.w, b.w, t), h: mix(a.h, b.h, t) });
+    const rectOf = el => { const r = el.getBoundingClientRect(); return { l: r.left, t: r.top, w: r.width, h: r.height }; };
+    const goal = new T.Vector3(), goalB = new T.Vector3(), destFocus = new T.Vector3(5.4, DG + 3.08, .3);
+    const secs = [...document.querySelectorAll('main > section[data-r]')];
+    let sideS = 1, prevSide = 1;
+    let ps = target, cs = C, ls = L, last = performance.now(), t = 0, first = true, spin = 0, darkS = 1, fc = 0, darkNow = true;
+
+    const frame = now => {
+      const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt;
+      const k = Math.min(1, dt * 4);
+      ps += (target - ps) * k; cs += (C - cs) * k; ls += (L - ls) * k;
+      const wob = reduce ? 0 : 1;
+
+      const vw = innerWidth, vh = innerHeight, narrow = vw < 761;
+      const th = Math.tan(cam.fov * Math.PI / 360);
+      const frameOn = (A, fx, fy, fz, ws, out) => {
+        const f = Math.max(.05, Math.min(A.w, A.h) * .85 / vh);
+        const d = Math.min(180, (ws / 2) / th / f);
+        const nx = ((A.l + A.w / 2) / vw) * 2 - 1, ny = 1 - ((A.t + A.h / 2) / vh) * 2;
+        const hh = d * th, hw = hh * cam.aspect;
+        out.set(fx - nx * hw, fy - ny * hh, fz + d);
+        return { d, hh, hw, ny };
+      };
+
+      // Portada: encendido, despegue y paso por los tres planetas (pilares)
+      const u = cl((ps - .14) / .86);
+      route.getPointAt(u, pt); route.getTangentAt(u, tg);
+      let px = pt.x, py = pt.y, pz = pt.z, rz = -Math.atan2(tg.x, tg.y) * .9, thrust = sm(.05, .13, ps);
+      for (const P of planets) {
+        P.body.rotation.y += dt * .12 * (wob || 0);
+        if (P.spin) {
+          P.spin.rotation.y += dt * .3 * wob;
+          // cada objeto sigue mirando a la cámara mientras orbita
+          for (const o of P.spin.children) {
+            if (o.isSprite) continue;
+            o.rotation.y = -P.spin.rotation.y + .35;
+            if (o.userData.turn) o.rotation.z -= dt * 1.2 * wob;
+          }
+        }
+      }
+      // Cuando pasa junto a un planeta, la cámara abre el plano para mostrar ambos
+      let near = 0, nP = planets[0];
+      for (const P of planets) { const n = 1 - sm(3, 10, Math.abs(py - P.pos.y)); if (n > near) { near = n; nP = P; } }
+      const heroR = narrow ? { l: 0, t: 70, w: vw, h: vh * .55 } : { l: vw * .5, t: 0, w: vw * .5, h: vh };
+      frameOn(heroR, mix(px, (px + nP.pos.x) / 2, near), py + .2, pz, mix(5.6, 12, near), goal);
+
+      // Viaje: el cohete vuela de lado a lado para quedar junto a lo que se está contando
+      const RL = rectOf(lane), LL = { l: vw - RL.l - RL.w, t: RL.t, w: RL.w, h: RL.h };
+      let sec = null;
+      for (const s of secs) { const r = s.getBoundingClientRect(); if (r.top <= vh * .55 && r.bottom > vh * .55) { sec = s; break; } }
+      const want = sec && sec.dataset.r === 'l' ? -1 : 1;
+      sideS += (want - sideS) * Math.min(1, dt * 2.2);
+      const vx = (sideS - prevSide) / Math.max(dt, .001); prevSide = sideS;
+      const laneNow = lerpRect(LL, RL, (sideS + 1) / 2);
+      const h = sm(0, .08, cs);
+      if (cs > 0) {
+        const cy = mix(44, 78, cs) + Math.sin(t * 1.1) * .08 * wob;
+        const fr = frameOn(RL, 2.2, cy + .2, 0, 5.6, goalB);
+        const nxNow = ((laneNow.l + laneNow.w / 2) / vw) * 2 - 1;
+        goalB.x = 2.2;
+        const cxr = 2.2 + nxNow * fr.hw;
+        px = mix(px, cxr, h); py = mix(py, cy, h); pz = mix(pz, 0, h);
+        const bank = Math.max(-.6, Math.min(.6, -vx * .22));
+        rz = mix(rz, .3 * sideS + bank, h);
+        thrust = mix(thrust, .55 + Math.min(.4, Math.abs(vx) * .25), h);
+        goal.lerp(goalB, h);
+      }
+
+      // Aterrizaje en tu negocio
+      const a = sm(0, .45, ls), b = sm(.45, .95, ls);
+      const padY = DG + 2.18;
+      if (ls > 0) {
+        px = mix(px, 6.9, a); py = mix(py, padY + 4.5, a); pz = mix(pz, .6, a); rz = mix(rz, 0, a); thrust = mix(thrust, .9, a);
+        py = mix(py, padY, b); thrust = ls >= .95 ? 0 : mix(thrust, .35, b);
+        const landR = zone.offsetParent ? rectOf(zone) : RL;
+        frameOn(landR, destFocus.x, destFocus.y, destFocus.z, 9.5, goalB);
+        goal.lerp(goalB, a);
+      }
+      gY = ls > .01 ? DG : G;
+      rig.position.set(px, py, pz);
+      rig.rotation.z = rz;
+      if (wob && thrust > .05 && py < 1) rig.position.x += (Math.random() - .5) * .025 * thrust;
+      spin += dt * .35 * wob * (1 - b);
+      rocket.rotation.y = spin + (ps + cs) * 5;
+      rig.updateMatrixWorld(true);
+      noz.set(0, -2.1, 0); rocket.localToWorld(noz);
+      down.set(0, -1, 0).transformDirection(rocket.matrixWorld);
+
+      // ¿Qué hay detrás del cohete? (fondo oscuro o claro)
+      const laneR = laneNow;
+      if (++fc % 8 === 0) {
+        const el = document.elementFromPoint(laneR.l + laneR.w / 2, laneR.t + laneR.h / 2);
+        darkNow = cs < .02 || !el || !!el.closest('.dark, footer');
+      }
+      darkS += ((darkNow ? 1 : 0) - darkS) * Math.min(1, dt * 5);
+      F.mat.blending = darkS > .5 ? T.AdditiveBlending : T.NormalBlending;
+      F.mat.uniforms.uA.value = darkS > .5 ? 1 : 1.6;
+      starMat.opacity = .85 * darkS;
+      glowMat.opacity = thrust * (.8 + (reduce ? .1 : Math.random() * .2)) * darkS;
+
+      // Cámara
+      if (first) { cam.position.copy(goal); first = false; } else cam.position.lerp(goal, Math.min(1, dt * 7));
+
+      // Luces
+      key.position.set(px + Math.cos(t * .3 * wob) * 7, py + 6, Math.sin(t * .3 * wob) * 4 + 6);
+      key.target.position.copy(rig.position);
+      rim.position.set(px - 6, py + 2, -6); rim.target.position.copy(rig.position);
+      const flick = reduce ? .5 : Math.random();
+      fireL.position.copy(noz).addScaledVector(down, .8);
+      fireL.intensity = thrust * (5 + flick * 2.5);
+      R.toneMappingExposure = 1.05 + .15 * thrust;
+
+      // Fuego
+      fAcc = Math.min(60, fAcc + thrust * dt * 1500);
+      while (fAcc >= 1) {
+        fAcc--;
+        spawn(F, (i, j) => {
+          const an = Math.random() * 6.283, r = Math.random() * .28, v = (5 + Math.random() * 4) * (.6 + .4 * thrust);
+          F.pos[j] = noz.x + Math.cos(an) * r; F.pos[j + 1] = noz.y; F.pos[j + 2] = noz.z + Math.sin(an) * r;
+          F.vel[j] = down.x * v + (Math.random() - .5) * .8; F.vel[j + 1] = down.y * v + (Math.random() - .5) * .8; F.vel[j + 2] = down.z * v + (Math.random() - .5) * .8;
+          F.life[i] = .35 + Math.random() * .5; F.base[i] = .35 + Math.random() * .45; F.size[i] = F.base[i] * .5;
+        });
+      }
+      step(F, dt, .6, 1.4, true);
+
+      // Vapor: sutil en reposo, nube al encender y al aterrizar
+      const nearPad = py - (ls > .01 ? padY : 0) < 4.5 ? 1 : 0;
+      sAcc = Math.min(30, sAcc + thrust * nearPad * dt * 170);
+      while (sAcc >= 1) {
+        sAcc--;
+        spawn(St, (i, j) => {
+          const an = Math.random() * 6.283, v = (1.5 + Math.random() * 2.5) * Math.max(.3, thrust);
+          St.pos[j] = noz.x + (Math.random() - .5) * .6; St.pos[j + 1] = gY + .15; St.pos[j + 2] = noz.z + (Math.random() - .5) * .6;
+          St.vel[j] = Math.cos(an) * v; St.vel[j + 1] = .15 + Math.random() * .5; St.vel[j + 2] = Math.sin(an) * v;
+          St.life[i] = 2.5 + Math.random() * 2; St.base[i] = 1 + Math.random(); St.size[i] = St.base[i] * .5;
+        });
+      }
+      vAcc = Math.min(10, vAcc + (1 - thrust) * nearPad * dt * 28);
+      while (vAcc >= 1) {
+        vAcc--;
+        spawn(St, (i, j) => {
+          const an = Math.random() * 6.283;
+          tmp.set(Math.cos(an) * .74, -1.2 + Math.random() * .7, Math.sin(an) * .74); rig.localToWorld(tmp);
+          St.pos[j] = tmp.x; St.pos[j + 1] = tmp.y; St.pos[j + 2] = tmp.z;
+          St.vel[j] = Math.cos(an) * .35; St.vel[j + 1] = -.12; St.vel[j + 2] = Math.sin(an) * .35;
+          St.life[i] = 2 + Math.random() * 1.5; St.base[i] = .35 + Math.random() * .3; St.size[i] = St.base[i] * .5;
+        });
+      }
+      step(St, dt, .6, 2.2, false);
+      St.mat.uniforms.uA.value = .3;
+      St.mat.uniforms.uB.value = thrust * nearPad * darkS;
+
+      for (const P of [F, St]) { P.g.attributes.position.needsUpdate = true; P.g.attributes.aAge.needsUpdate = true; P.g.attributes.aSize.needsUpdate = true; }
+      R.render(S, cam);
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  } catch (err) {
+    document.body.classList.add('nogl');
+  }
+}
+</script>
+</body>
+</html>
